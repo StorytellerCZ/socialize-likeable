@@ -29,20 +29,20 @@ export default ({ Meteor, LinkParent, LikesCollection, Like }) => {
         /**
         * Remove a record from the likes collection that is linked to the model
         */
-        unlike() {
+        async unlike() {
             if (Meteor.isServer) {
                 return this.unlikeAsync()
             }
             // find and then call call instance.remove() since client
             // is restricted to removing items by their _id
             const like = LikesCollection.findOne({ userId: Meteor.userId(), linkedObjectId: this._id });
-            like && like.remove();
+            if (like) await like.remove();
         }
         async unlikeAsync() {
             // find and then call call instance.remove() since client
             // is restricted to removing items by their _id
             const like = await LikesCollection.findOneAsync({ userId: Meteor.userId(), linkedObjectId: this._id });
-            like && like.remove();
+            if (like) await like.remove();
         }
 
         /**
