@@ -19,13 +19,11 @@ export default ({ Meteor, LinkParent, LikesCollection, Like }) => {
         * Add a record to the likes collection which is linked to the model
         */
         like() {
-            if (Meteor.isServer) {
-                this.likeAsync()
-            }
-            new Like(this.getLinkObject()).save();
+            return this.likeAsync();
         }
+
         async likeAsync() {
-            new Like(this.getLinkObject()).saveAsync();
+            await new Like(this.getLinkObject()).save();
         }
 
         /**
